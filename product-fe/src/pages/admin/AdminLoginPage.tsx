@@ -18,6 +18,7 @@ import { Button } from '../../components/ui/Button'
 import { isSupabaseConfigured } from '../../services/supabase'
 import { resetPassword } from '../../services/auth'
 import { SetupWarning } from '../../components/shared/SetupWarning'
+import ThemeToggle from '../../components/shared/ThemeToggle'
 
 export function AdminLoginPage() {
   const navigate = useNavigate()
@@ -108,7 +109,10 @@ export function AdminLoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-950 px-4 py-10">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-navy-950 px-4 py-10 dark:bg-slate-950">
+      <div className="absolute right-4 top-4 z-20">
+        <ThemeToggle className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white dark:border-white/20 dark:bg-white/10 dark:text-amber-200" />
+      </div>
       {/* Animated background layers */}
       <div className="absolute inset-0 bg-gradient-to-br from-royal-950 via-navy-950 to-royal-900" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,209,249,0.22),transparent_55%)]" />

@@ -26,6 +26,7 @@ import ScrollToTop from '../components/shared/ScrollToTop'
 import { cn } from '../lib/utils'
 import { useNotificationStore } from '../stores/notificationStore'
 import { useNotifications } from '../hooks/useNotifications'
+import ThemeToggle from '../components/shared/ThemeToggle'
 
 const navItems = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -160,7 +161,7 @@ export function AdminLayout() {
   const unread = useNotificationStore((s) => s.items.filter((n) => !n.read).length)
 
   return (
-    <div className="flex min-h-screen bg-navy-50/70">
+    <div className="flex min-h-screen bg-navy-50/70 dark:bg-slate-950">
       <ScrollToTop />
 
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-navy-100 bg-white lg:block">
@@ -208,7 +209,8 @@ export function AdminLayout() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <NavLink to="/admin/notifikasi" className="relative rounded-xl p-2 text-black hover:bg-navy-50" aria-label="Notifikasi">
+            <ThemeToggle className="h-9 w-9" />
+            <NavLink to="/admin/notifikasi" className="relative rounded-xl p-2 text-black hover:bg-navy-50 dark:text-slate-100 dark:hover:bg-slate-800" aria-label="Notifikasi">
               <Bell className="h-5 w-5" />
               {unread > 0 && <span className="absolute -right-0.5 -top-0.5 inline-flex min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white">{unread}</span>}
             </NavLink>

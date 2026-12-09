@@ -6,6 +6,7 @@ import Logo from '../components/shared/Logo'
 import { SnowflakeIcon } from '../components/shared/Snowflakes'
 import ScrollToTop from '../components/shared/ScrollToTop'
 import { cn } from '../lib/utils'
+import ThemeToggle from '../components/shared/ThemeToggle'
 
 export function CashierLayout() {
   const profile = useAuthStore((s) => s.profile)
@@ -31,7 +32,7 @@ export function CashierLayout() {
   }, [])
 
   return (
-    <div className="flex min-h-screen flex-col bg-navy-50/70">
+    <div className="flex min-h-screen flex-col bg-navy-50/70 dark:bg-slate-950">
       <ScrollToTop />
       <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-navy-100 bg-white px-4 py-2.5 shadow-sm">
         <div className="flex items-center gap-3">
@@ -60,6 +61,7 @@ export function CashierLayout() {
         </nav>
 
         <div className="relative flex items-center gap-2" ref={menuRef}>
+          <ThemeToggle className="h-9 w-9" />
           <div className="hidden text-right md:block">
             <p className="text-xs font-bold text-black">{profile?.name || '-'}</p>
             <p className="text-[10px] capitalize text-neutral-500">{profile?.role ?? '-'}</p>
